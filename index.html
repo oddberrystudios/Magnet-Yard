@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+  <title>Magnet Yard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- GAMEPLAY HUD -->
+  <div id="gameHud" class="hidden">
+    <div class="hud-left">
+      <div class="title-small">MAGNET YARD</div>
+      <div class="score-line">$<span id="money">0</span></div>
+      <div class="sub-line">METAL VALUE <span id="value">1.00x</span></div>
+    </div>
+
+    <div class="hud-top">
+      <div class="pill">LOAD <span id="load">0 / 28</span></div>
+      <div class="pill">LEVEL <span id="level">1 / 10</span></div>
+      <div class="pill">CLEAN <span id="clean">0%</span></div>
+    </div>
+
+    <div class="power-wrap">
+      <div class="power-label">
+        <span>POWER</span>
+        <strong id="powerText">100%</strong>
+      </div>
+      <div class="power-shell">
+        <div id="powerBar"></div>
+      </div>
+    </div>
+
+    <button id="soundBtn" class="sound-btn" type="button" aria-label="Toggle sound">🔊</button>
+    <button id="menuBtn" class="small-menu-btn" type="button">MENU</button>
+
+    <div id="joystick" class="joystick" aria-label="Movement joystick">
+      <div class="joystick-ring">
+        <div id="joystickKnob" class="joystick-knob"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN MENU -->
+  <section id="menuScreen" class="screen-overlay">
+    <div class="menu-diamond-wrap">
+      <div class="diamond-badge">💎 <span id="menuDiamonds">0</span></div>
+    </div>
+
+    <div class="menu-simple">
+      <div class="menu-title-block">
+        <h1>MAGNET<br>YARD</h1>
+      </div>
+
+      <div class="progress-panel">
+        <div class="progress-head">
+          <span>RUN PROGRESS</span>
+          <strong id="menuProgress">LEVEL 1 / 10</strong>
+        </div>
+
+        <div id="runSteps" class="run-steps" aria-label="Run progress">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="progress-foot">
+          <span>START</span>
+          <div id="completeTag" class="complete-tag hidden">YARD COMPLETE</div>
+          <span>FINISH</span>
+        </div>
+      </div>
+
+      <div class="menu-actions">
+        <button id="playBtn" class="primary-btn" type="button">PLAY</button>
+        <button id="shopBtn" class="secondary-btn" type="button">VEHICLE SHOP</button>
+        <button id="resetBtn" class="diamond-btn hidden" type="button">
+          RESET YARD <span>+1 💎</span>
+        </button>
+      </div>
+
+      <div id="menuNotice" class="menu-notice"></div>
+    </div>
+  </section>
+
+  <!-- SHOP -->
+  <section id="shopScreen" class="screen-overlay hidden">
+    <div class="shop-shell">
+      <div class="shop-header">
+        <button id="shopBackBtn" class="back-btn" type="button">← BACK</button>
+
+        <div>
+          <div class="eyebrow">GARAGE</div>
+          <h2>VEHICLE SHOP</h2>
+        </div>
+
+        <div class="diamond-badge shop-diamonds">
+          💎 <span id="shopDiamonds">0</span>
+        </div>
+      </div>
+
+      <div id="vehicleGrid" class="vehicle-grid"></div>
+    </div>
+  </section>
+
+  <div id="message"></div>
+
+  <script src="storage.js"></script>
+  <script src="vehicles.js"></script>
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
